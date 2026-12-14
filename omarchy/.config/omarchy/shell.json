@@ -4,7 +4,7 @@
     "layout": {
       "center": [
         {
-          "format": "ddd d MMM h:mm AP",
+          "format": "d MMMM 'W'ww yyyy",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "h\n—\nmm"
@@ -70,7 +70,9 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray"
+          "id": "omarchy.tray",
+          "pinned": [],
+          "hidden": []
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -83,6 +85,9 @@
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -98,6 +103,9 @@
       "tray": []
     },
     "position": "top"
+  },
+  "dock": {
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,
