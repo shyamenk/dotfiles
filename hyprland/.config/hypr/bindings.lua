@@ -51,12 +51,6 @@ o.bind("SUPER + F", "Full screen (keep bar)", hl.dsp.window.fullscreen({ mode = 
 hl.unbind("SUPER + ALT + F")
 o.bind("SUPER + ALT + F", "True full screen (hide bar)", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
 
--- Thunar replaces Nautilus as the file manager (was: Nautilus on SUPER+SHIFT+F).
-hl.unbind("SUPER + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = "thunar" })
-hl.unbind("SUPER + ALT + SHIFT + F")
-o.bind("SUPER + ALT + SHIFT + F", "File manager (cwd)", 'setsid uwsm-app -- thunar "$(omarchy-cmd-terminal-cwd)"')
-
 -- SUPER+SHIFT+L: LinkedIn web app (key was unbound before)
 o.bind("SUPER + SHIFT + L", "LinkedIn", { webapp = "https://www.linkedin.com/in/shyamenk/" })
 
@@ -75,7 +69,7 @@ o.bind("SUPER + SHIFT + S", "Quick note (nvim)", "omarchy-launch-tui --app-id=TU
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
