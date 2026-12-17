@@ -4,7 +4,7 @@
     "layout": {
       "center": [
         {
-          "format": "d MMMM 'W'ww yyyy",
+          "format": "ddd d MMM h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "h\n—\nmm"
