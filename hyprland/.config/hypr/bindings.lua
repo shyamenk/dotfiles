@@ -36,6 +36,10 @@ o.bind("SUPER + Q", "Close window", hl.dsp.window.close())
 hl.unbind("SUPER + SHIFT + N")
 o.bind("SUPER + SHIFT + N", "Daily note", "daily-note --toggle")
 
+-- SUPER+SHIFT+J: bullet journal in its own window; focuses it if already open.
+-- The Chrome profile is pinned because the entries live in that profile's storage.
+o.bind("SUPER + SHIFT + J", "Bullet journal", "omarchy-launch-or-focus-webapp chrome-__home_shyamenk_Desktop_Systems_Bujo_journal.html-Default file:///home/shyamenk/Desktop/Systems/Bujo/journal.html --profile-directory=Default")
+
 -- SUPER+ALT+N: Netflix web app (moved from SUPER+SHIFT+N)
 o.bind("SUPER + ALT + N", "Netflix", { webapp = "https://www.netflix.com/browse" })
 
