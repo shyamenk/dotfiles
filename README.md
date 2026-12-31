@@ -44,6 +44,18 @@ chsh -s /bin/zsh
 sudo reboot
 ```
 
+## Own Apps
+
+`apps/` holds apps built from source. `setup.sh` builds them on a fresh install;
+on any other Arch/Omarchy machine with the dotfiles cloned, run the installer:
+
+| App | What it is | Install / update |
+| --- | --- | --- |
+| [NSDR](apps/nsdr) | Guided 10-minute Non-Sleep Deep Rest with voice and music | `~/dotfiles/scripts/.local/bin/nsdr-install` |
+
+The installer adds missing Qt 6 build dependencies with pacman, builds into
+`~/.cache/nsdr-build`, and installs to `~/.local` so the app is in the launcher.
+
 ## Start Hyprland
 
 ```bash

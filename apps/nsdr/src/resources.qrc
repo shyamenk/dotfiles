@@ -1,0 +1,19 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="Glyph.qml">Glyph.qml</file>
+        <file alias="Logo.qml">Logo.qml</file>
+        <file alias="nsdr.svg">../share/nsdr.svg</file>
+        <file alias="voice/step1.wav">../share/voice/step1.wav</file>
+        <file alias="voice/step2.wav">../share/voice/step2.wav</file>
+        <file alias="voice/step3.wav">../share/voice/step3.wav</file>
+        <file alias="voice/step4.wav">../share/voice/step4.wav</file>
+        <file alias="voice/step5.wav">../share/voice/step5.wav</file>
+        <file alias="voice/step6.wav">../share/voice/step6.wav</file>
+        <file alias="voice/step7.wav">../share/voice/step7.wav</file>
+        <file alias="voice/step8.wav">../share/voice/step8.wav</file>
+        <file alias="voice/complete.wav">../share/voice/complete.wav</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+    </qresource>
+</RCC>

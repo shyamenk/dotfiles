@@ -232,6 +232,9 @@ PACMAN_PKGS=(
     zathura zathura-pdf-poppler
     atuin nushell yazi
     go jdk17-openjdk
+
+    # ---- NSDR app (built from apps/nsdr in PHASE 11) ----
+    cmake qt6-base qt6-declarative qt6-multimedia qt6-svg
 )
 
 pacman -S --needed --noconfirm "${PACMAN_PKGS[@]}" && \
@@ -453,6 +456,18 @@ else
     SKIPPED+=("atuin — not installed")
 fi
 
+
+# ============================================================================
+# PHASE 11: Own Apps (built from source in apps/)
+# ============================================================================
+log "PHASE 11: Building own apps..."
+
+if sudo -u "$REGULAR_USER" env HOME="$USER_HOME" DOTFILES="$DOTFILES_DIR" \
+        bash "$DOTFILES_DIR/scripts/.local/bin/nsdr-install"; then
+    SUCCESSFUL+=("NSDR app")
+else
+    FAILED+=("NSDR app - run nsdr-install after setup")
+fi
 
 # ============================================================================
 # FINAL REPORT

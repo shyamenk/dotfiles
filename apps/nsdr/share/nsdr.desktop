@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=NSDR
+Name[da]=NSDR
+GenericName=Non-Sleep Deep Rest
+Comment=A guided ten-minute deep rest session with an ambient soundscape
+Comment[da]=En guidet ti minutters dyb hvile med et lydlandskab
+Exec=nsdr
+Icon=nsdr
+Terminal=false
+Categories=Utility;Education;
+Keywords=nsdr;rest;relax;meditation;yoga nidra;sleep;breath;
+StartupWMClass=nsdr

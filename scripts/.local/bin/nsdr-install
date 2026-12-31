@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Builds NSDR (the guided Non-Sleep Deep Rest app) from ~/dotfiles/apps/nsdr and
+# installs it for this user under ~/.local, so it shows up in the app launcher.
+# Run it again after pulling changes to update the app.
+set -euo pipefail
+
+src="${DOTFILES:-$HOME/dotfiles}/apps/nsdr"
+build="${XDG_CACHE_HOME:-$HOME/.cache}/nsdr-build"
+
+if [ ! -f "$src/CMakeLists.txt" ]; then
+    echo "nsdr-install: no app source at $src" >&2
+    exit 1
+fi
+
+# Only what's missing; setup.sh installs these already on a fresh machine.
+deps=(cmake gcc make qt6-base qt6-declarative qt6-multimedia qt6-svg qt6-wayland)
+missing=$(pacman -T "${deps[@]}" || true)
+if [ -n "$missing" ]; then
+    echo "Installing build dependencies: $missing"
+    # shellcheck disable=SC2086
+    sudo pacman -S --needed --noconfirm $missing
+fi
+
+cmake -S "$src" -B "$build" -DCMAKE_BUILD_TYPE=Release
+cmake --build "$build" -j"$(nproc)"
+cmake --install "$build" --prefix "$HOME/.local"
+update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+
+echo "NSDR installed. Open it from the app launcher (Super + Space) or run: nsdr"
